@@ -35,6 +35,8 @@ const guides = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date(),
     author: z.string().default('owner'),
+    /** Reading order within a stage: the guide's number in checklist 05's launch list. */
+    order: z.number().int().optional(),
     draft: z.boolean().default(true),
   }),
 });

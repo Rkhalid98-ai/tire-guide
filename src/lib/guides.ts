@@ -25,12 +25,17 @@ export async function guidesByStage(): Promise<{ stage: (typeof stages)[number];
     stage,
     guides: guides
       .filter((g) => g.data.stage === stage.id)
-      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+      .sort(byReadingOrder),
   }));
 }
 
+/** Checklist 05 order first, then title, so each stage reads in the order you'd need it. */
+export function byReadingOrder(a: Guide, b: Guide): number {
+  return (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title);
+}
+
 export function guidesInStage(guides: Guide[], stage: StageId): Guide[] {
-  return guides.filter((g) => g.data.stage === stage);
+  return guides.filter((g) => g.data.stage === stage).sort(byReadingOrder);
 }
 
 export function formatDate(d: Date): string {

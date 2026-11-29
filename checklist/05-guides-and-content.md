@@ -114,4 +114,7 @@ from `merchants.ts`), `sources` (label, url, accessed date), `published`, `updat
     their questions without filler; expand them after the owner's review if search data shows a need.
   - Before publishing any guide, the owner reads it and sets `draft: false`. The production site check
     fails if a published guide links to one that's still a draft.
+- 2026-11-29 (owner): All 10 launch guides read and approved; set to `draft: false`. They go live when
+  Cloudflare Pages is connected (01). Each guide has an `order` field (its number in the table above), so
+  each stage lists guides in reading order.
 

@@ -23,6 +23,8 @@ dashboard after joining.
 
 - [ ] The site is live on its own domain (01).
 - [ ] At least 8–10 real guides are published (05), plus About, privacy, terms and the disclosure (02).
+      2026-11-29: all 10 guides are approved and ready, and go live with the site. About, How we make money,
+      Privacy and Terms are still drafts.
       Programs review the site, and a near-empty one often gets rejected.
 - [ ] A domain email address works (01).
 
