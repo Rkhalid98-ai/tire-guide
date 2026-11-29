@@ -1,11 +1,13 @@
 ---
 import { site } from '../data/site.ts';
+import { findGuide } from '../lib/guides.ts';
 
 const path = Astro.url.pathname;
+// "Start here" is the cornerstone guide once it's published, and the homepage steps until then.
+const cornerstone = await findGuide('how-to-buy-tires-online');
 const links = [
   { href: '/guides/', label: 'Guides' },
-  // TODO(05): point to the cornerstone guide ("How to buy tires online without overpaying") once it's published.
-  { href: '/#start-here', label: 'Start here' },
+  { href: cornerstone ? `/guides/${cornerstone.id}/` : '/#start-here', label: 'Start here' },
   { href: '/how-we-make-money/', label: 'How we make money' },
 ];
 ---

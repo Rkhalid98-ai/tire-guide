@@ -17,6 +17,8 @@ interface Props {
   /** Show the one-line answer to "Who installs them?". */
   install?: boolean;
   to?: string;
+  /** Button text (checklist 06: honest wording, for example "See installers near you"). */
+  label?: string;
   headingLevel?: 2 | 3;
 }
 
@@ -28,6 +30,7 @@ const {
   disclosure = false,
   install = true,
   to = 'size-search',
+  label,
   headingLevel = 3,
 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
@@ -39,7 +42,7 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
     <Heading class="panel__heading">{heading}</Heading>
     <p class="panel__text">{text}</p>
     {disclosure && <DisclosureNote />}
-    <ShopButton placement={placement} to={to} />
+    <ShopButton placement={placement} to={to} label={label} />
     {install && <InstallNote />}
   </div>
 </section>

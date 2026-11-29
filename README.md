@@ -41,9 +41,10 @@ The dev server (http://localhost:4321) shows draft guides. Production builds lea
 | `npm run build` | Production build into `dist/` (drafts left out) |
 | `SHOW_DRAFTS=true npm run build` | Build including drafts, for a preview deployment |
 | `npm test` | Unit tests for the `/go/` redirect, subIDs and helpers |
+| `npm run lint:guides` | Writing-rule checks on every guide (checklist 05): em dashes, banned words, paragraph length, question headings, Short answer length |
 | `npm run test:site` | Site checks on `dist/`: links, `/go/` rules, disclosure order, guide fields, sitemap, robots.txt, 250 KB budget |
 | `npm run screenshots -- http://localhost:4321` | Screenshots at 390, 768, 1280 and 1536px, plus overflow and shop-bar checks (needs Playwright) |
-| `npm run verify` | Type check, unit tests, production build and site checks: run before every push to `main` |
+| `npm run verify` | Type check, unit tests, guide checks, production build and site checks: run before every push to `main` |
 
 **Cloudflare Pages settings:**
 

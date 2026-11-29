@@ -17,7 +17,8 @@ interface Props {
   class?: string;
 }
 
-const { placement, merchant = 'tirerack', to = 'size-search', label = 'Shop tires in your size', class: extra } = Astro.props;
+const { placement, merchant = 'tirerack', to = 'size-search', class: extra } = Astro.props;
+const label = Astro.props.label ?? 'Shop tires in your size';
 const guide = Astro.props.guide ?? guideKey(Astro.url.pathname);
 const params = new URLSearchParams({ to, g: guide, p: placement });
 const href = `/go/${merchant}?${params.toString()}`;

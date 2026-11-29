@@ -5,28 +5,37 @@ import Page from '../layouts/Page.astro';
 
 <Page
   title={`About ${site.name}`}
-  description={`Who runs ${site.name}, why it exists, how the guides are researched, and how to get in touch.`}
-  draftNote="Draft: waiting on the owner's byline and story (checklist 02)">
-  <h2>Why this site exists</h2>
+  description={`What ${site.name} is, how the guides are researched and checked, and how to get in touch.`}
+  draftNote="Draft: for the owner to review before launch">
   <p>
-    Buying tires shouldn't mean guessing at codes on a sidewall or saying yes to add-ons you don't understand. The
-    guides here explain each step in plain words: whether you need tires, how to read your size, what the price
-    should include, how installation works when you buy online, and which extras are worth paying for.
+    {site.name} is a set of plain guides to buying tires online: whether you need tires, how to read your size, what
+    the price should include, how installation works when you buy online, and which extras at the counter are worth
+    paying for.
   </p>
 
-  <h2>Who writes the guides</h2>
+  <h2>Why it exists</h2>
   <p>
-    {site.author.name}. {site.author.bio}
+    Tire buying is full of codes and add-ons that are hard to judge on the spot. Each guide answers one question people
+    actually ask, starts with a short answer, and ends with a clear next step.
   </p>
 
   <h2>How guides are researched</h2>
+  <ul>
+    <li>
+      Facts come from primary sources: NHTSA, federal rules, tire manufacturers, industry associations and state law.
+      Each guide lists its sources at the end.
+    </li>
+    <li>We don't claim to have tested tires, and we don't publish reviews or ratings.</li>
+    <li>Made-up examples are labeled as made up.</li>
+    <li>Each guide shows the date it was last updated, and guides are re-checked every six months.</li>
+  </ul>
+
+  <h2>How the site is paid for</h2>
   <p>
-    Every fact comes from a primary source, such as NHTSA, a tire manufacturer or state law, and each guide lists its
-    sources. We don't claim to have tested tires. More on this, and on how the site is paid for, in <a
-      href="/how-we-make-money/">How we make money</a
-    >.
+    Shop links go to a tire retailer, which may pay a commission on purchases at no extra cost to you. The details,
+    and what we don't do, are in <a href="/how-we-make-money/">How we make money</a>.
   </p>
 
   <h2>Get in touch</h2>
-  <p>Email <span class="email">{site.contactEmail}</span>.</p>
+  <p>Corrections and questions: <span class="email">{site.contactEmail}</span>.</p>
 </Page>

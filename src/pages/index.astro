@@ -9,6 +9,7 @@ import { stages } from '../data/stages.ts';
 const guides = await getGuides();
 const newest = guides.slice(0, 3);
 const sizeGuide = await findGuide('how-to-read-your-tire-size');
+const cornerstone = await findGuide('how-to-buy-tires-online');
 const home = new URL('/', Astro.site).href;
 
 const schema = [
@@ -24,7 +25,13 @@ const schema = [
         <h1>{site.tagline}</h1>
         <p class="lede">{site.description}</p>
         <div class="actions">
-          <a class="btn btn--ink" href="/guides/">Read the guides</a>
+          {
+            cornerstone ? (
+              <a class="btn btn--ink" href={`/guides/${cornerstone.id}/`}>Read the full buying guide</a>
+            ) : (
+              <a class="btn btn--ink" href="/guides/">Read the guides</a>
+            )
+          }
           <a class="btn btn--outline" href={sizeGuide ? `/guides/${sizeGuide.id}/` : '#shop'}>Find your tire size</a>
         </div>
       </div>

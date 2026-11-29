@@ -5,7 +5,7 @@ decided, and what comes next. Each numbered file is one workstream with its own 
 chat session can open one file and work through it. It follows the same process used to build
 ClearPathCars (`../clearpath/checklist/`), with the lessons from that build written in.
 
-Last updated: 2026-11-29 (design direction chosen and design system written; site not built yet)
+Last updated: 2026-11-29 (site built; all 10 launch guides drafted for the owner's read-through; not deployed yet)
 
 ## How to use this in a new session
 
@@ -133,12 +133,14 @@ per visit. Collect two weeks of baseline data before setting targets.
 
 ## Open questions for the owner
 
-- Brand name and domain (01 has candidates).
-- Byline: your name with a short "I buy my own tires online" bio is the strongest trust signal for
-  Google and AI tools. OK to use it?
-- Will you share real photos and receipts from your own tire purchases (personal details removed)?
-  First-hand proof makes guides much stronger.
-- Payout identity for the affiliate networks: your name or an LLC, plus tax forms.
+- Payout identity for the affiliate networks: your name or an LLC, plus tax forms. (The owner wants no
+  public association with the site, which favors an LLC; ask the accountant or attorney.)
 - Paid test budget (08 proposes $10 a day, capped at $300).
-- Allow AI training crawlers too, or only the search crawlers (09)?
-- Guides at `/guides/` or `/blog/`? (ClearPath used `/blog/` because that was your word.)
+
+Answered 2026-11-29:
+
+- **Name:** ClearTread. The domain still needs buying and a trademark check.
+- **Byline:** the brand, not a person.
+- **First-hand photos and receipts:** no.
+- **AI training crawlers:** allowed.
+- **Guide path:** `/guides/`.

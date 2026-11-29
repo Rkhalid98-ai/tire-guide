@@ -105,3 +105,5 @@ where a clear guide is the best answer available.
   - The bot names come from this checklist and still need re-checking against each company's docs before
     launch.
   - `llms.txt` lists the published guides.
+- 2026-11-29 (owner): Training crawlers are allowed too (GPTBot, ClaudeBot, Google-Extended,
+  Applebot-Extended). They are listed explicitly in `robots.txt`.

@@ -55,7 +55,7 @@ such as earning a commission. A footer-only disclosure isn't enough.
 
 ## P1: About page and byline
 
-- [ ] **(you)** Decide the byline (README open questions). A real name with a short bio is much stronger
+- [x] **(you)** Decide the byline (README open questions). A real name with a short bio is much stronger
       for Google's E-E-A-T and for AI tools than "By <brand>".
 - [ ] **(Claude)** About page: who runs the site, why it exists (your real story of buying tires online
       and skipping shop upsells), how guides are researched, and how to get in touch. Structure drafted 2026-11-29; it needs the owner's story and byline.
@@ -75,3 +75,10 @@ such as earning a commission. A footer-only disclosure isn't enough.
   button label says "Goes to Tire Rack". One flag, `site.affiliateApproved`, switches both once the program
   approves the site. Draft trust pages are listed in `site.draftPages`: they show a draft notice, carry
   noindex and stay out of the sitemap until signed off.
+- 2026-11-29: The byline is the brand, "ClearTread", not a person (owner decision: no personal association).
+  - Guide schema uses an Organization author.
+  - The About page describes the site and its research standards instead of a personal story.
+  - To make up for the missing named author, every guide leans on primary sources, visible update dates
+    and the How we make money page.
+  - The affiliate networks will still need the owner's legal identity and tax details privately; an LLC
+    keeps the name off anything public (ask the accountant or attorney).

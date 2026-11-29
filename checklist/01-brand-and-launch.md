@@ -7,7 +7,7 @@ HTTPS, and the AI crawler settings are checked (see 09).
 
 ## P0: Name and domain (you)
 
-- [ ] Pick a name. It should be:
+- [x] Pick a name. **ClearTread** (owner, 2026-11-29). It should be:
   - Short and easy to say out loud in a video ("full guide at ___ dot com").
   - About tires or treads, so it makes sense in a search result.
   - Free of retailer and tire-brand names (Tire Rack, Michelin, Goodyear and so on). Trademark law and
@@ -92,3 +92,7 @@ HTTPS, and the AI crawler settings are checked (see 09).
   - URLs end in a slash (`trailingSlash: 'always'`).
   - Draft guides show in dev and in builds with `SHOW_DRAFTS=true`, and never in production builds.
   - `src/lib/` was added to the proposed layout for shared logic.
+- 2026-11-29: The name is ClearTread. `site.url` stays a placeholder until the domain is bought, so canonical
+  URLs and the sitemap never point at a domain the owner doesn't hold. Fallback if the `.com` or the
+  trademark isn't clear: PlainTread. The owner wants no personal association with the site, so use WHOIS
+  redaction at the registrar (check that it's on), and keep the owner's name off every public page.

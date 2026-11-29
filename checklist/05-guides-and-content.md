@@ -96,3 +96,22 @@ from `merchants.ts`), `sources` (label, url, accessed date), `published`, `updat
   - The first guide, "How to read your tire size", is in as `draft: true`. It needs a manufacturer
     load-index chart as the source for 1,874 lb and 130 mph, and the owner's read-through.
   - The header's "Start here" link points to the homepage steps until the cornerstone guide exists.
+- 2026-11-29 (owner): Guides stay at `/guides/`. No first-hand photos or receipts, so guides use primary
+  sources only and make no first-hand claims. Claude drafts the other nine launch guides as `draft: true`
+  for the owner's read-through.
+- 2026-11-29: Claude drafted the other nine launch guides as `draft: true`, so all 10 are in
+  `src/content/guides/`.
+  - Every number links inline to a primary source and is listed under Sources. The sources are NHTSA, the
+    eCFR, USTMA, the Tire Industry Association, tire makers and California's CDTFA.
+  - The writing rules are now enforced by `npm run lint:guides`, which is part of `npm run verify`: no em
+    dashes, no banned words, paragraphs of four sentences or fewer, question H2s, a 2-3 sentence Short
+    answer and one in-text shop link.
+  - Claims dropped for lack of a current primary source:
+    - which states set tread minimums other than 2/32;
+    - shipping thresholds;
+    - lower speed ratings on winter tires, which conflicts with the never-below-placard rule.
+  - Guides run about 450-900 words of prose plus tables, shorter than the 900-1,800 target. They answer
+    their questions without filler; expand them after the owner's review if search data shows a need.
+  - Before publishing any guide, the owner reads it and sets `draft: false`. The production site check
+    fails if a published guide links to one that's still a draft.
+

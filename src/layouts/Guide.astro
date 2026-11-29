@@ -38,7 +38,7 @@ const schema = [
     description: d.description,
     datePublished: d.published.toISOString(),
     dateModified: d.updated.toISOString(),
-    author: { '@type': 'Person', name: site.author.name, url: new URL('/about/', Astro.site).href },
+    author: { '@type': 'Organization', name: site.author.name, url: new URL('/about/', Astro.site).href },
     publisher: { '@type': 'Organization', name: site.name, url: home },
     mainEntityOfPage: url,
   },

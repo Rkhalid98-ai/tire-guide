@@ -15,7 +15,8 @@
     "test": "node --test \"tests/unit/*.test.ts\"",
     "test:site": "node tests/check-site.mjs",
     "screenshots": "node tests/screenshots.mjs",
-    "verify": "astro check && npm test && astro build && node tests/check-site.mjs"
+    "verify": "astro check && npm test && node tests/lint-guides.mjs && astro build && node tests/check-site.mjs",
+    "lint:guides": "node tests/lint-guides.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

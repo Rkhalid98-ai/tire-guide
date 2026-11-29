@@ -24,11 +24,11 @@ const { sources, related } = Astro.props;
   </ol>
 </section>
 
-<section class="author" aria-label="About the author">
-  <div class="author__pic" aria-hidden="true"></div>
+<section class="author" aria-label={`About ${site.name}`}>
+  <span class="author__mark" aria-hidden="true"></span>
   <div>
-    <strong>{site.author.name}</strong>
-    <p>{site.author.bio} <a href="/about/">About this site</a></p>
+    <strong>About {site.name}</strong>
+    <p>{site.author.bio} <a href="/about/">About this site</a> and <a href="/how-we-make-money/">how we make money</a>.</p>
   </div>
 </section>
 
@@ -50,8 +50,8 @@ const { sources, related } = Astro.props;
 <style>
   .sources ol { padding-left: 1.3em; margin: 12px 0 0; }
   .sources li { color: var(--slate); font-size: 1rem; margin: 6px 0; }
-  .author { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-  .author__pic { width: 64px; height: 64px; border-radius: 50%; background: var(--line); }
+  .author { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .author__mark { width: 44px; height: 44px; border: 5px solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 12px var(--ink); }
   .author p { color: var(--slate); font-size: 1rem; }
   .related { list-style: none; padding: 0; margin: 12px 0 0; }
   .related li { border-top: 1px solid var(--line); padding: 12px 0; margin: 0; }

@@ -20,10 +20,10 @@ export const site = {
    * notice, carry noindex and stay out of the sitemap. Remove a path once it's signed off.
    */
   draftPages: ['/about/', '/how-we-make-money/', '/privacy/', '/terms/'] as string[],
-  /** TODO(owner): the byline (checklist 02). */
+  /** The byline is the site itself, not a person (owner decision, 2026-11-29). */
   author: {
-    name: 'Author name',
-    bio: 'A short bio goes here: who writes these guides and how they buy their own tires online.',
+    name: 'ClearTread',
+    bio: 'ClearTread guides are researched from primary sources, such as NHTSA, federal rules and tire manufacturers, and each one lists its sources. No guide is paid for by a retailer or tire brand.',
   },
   /** TODO(owner): a domain email once Email Routing is set up (checklist 01). */
   contactEmail: 'hello@example.com',

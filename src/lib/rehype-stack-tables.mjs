@@ -1,6 +1,7 @@
 // Rehype plugin: makes Markdown tables stack into labeled blocks on phones (checklist 04).
 // - The first column becomes a row header (<th scope="row">), since it names the row (checklist 05).
 // - Every other cell gets data-label="<column heading>", which the phone CSS shows above the value.
+// - Only tables with three or more columns stack; two-column tables fit a phone as they are.
 // No dependencies: walks the HAST tree directly.
 
 /** @param {any} node */
@@ -26,8 +27,10 @@ function decorate(table) {
   const labels = headCells.map((c) => textOf(c).trim());
   for (const th of headCells) th.properties = { ...th.properties, scope: 'col' };
 
-  const className = table.properties?.className ?? [];
-  table.properties = { ...table.properties, className: [...className, 'stack'] };
+  if (labels.length >= 3) {
+    const className = table.properties?.className ?? [];
+    table.properties = { ...table.properties, className: [...className, 'stack'] };
+  }
 
   for (const tr of childrenByTag(tbody, 'tr')) {
     const cells = (tr.children ?? []).filter((c) => c.type === 'element');
