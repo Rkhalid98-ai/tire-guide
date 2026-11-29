@@ -1,0 +1,101 @@
+# 04: Design and site
+
+**Goal:** a modern, calm, trustworthy guide site that loads fast and makes the next step obvious.
+
+**Done when:** a design direction is approved, the pages and components below are built, and the site
+checks pass.
+
+## P0: Design direction first (Claude, with your approval)
+
+ClearPath's first look (bold highway signs) was rejected as dated, and the site was rebuilt. This time,
+approve a direction from screenshots before any page is built.
+
+- [ ] **(Claude)** Use the ui-ux-pro-max and frontend-design skills to make 2–3 directions, each shown as
+      the homepage and one guide page at phone and desktop width.
+- The brief:
+  - Editorial and readable, like a well-made magazine guide.
+  - Calm neutral backgrounds with one confident accent color.
+  - Subtle tire details: a tread-pattern rule line, sidewall-style lettering for labels, clean photos or
+    simple illustrations of tires and sidewalls.
+  - **Not:** neon, racing stripes, garage grunge, or a cluttered tire-shop look.
+- Reading comfort: body text 17–18px or larger, lines of about 65–75 characters, high contrast. Tables
+  stack into labeled blocks on phones (ClearPath pattern).
+- [ ] **(you)** Pick a direction.
+- [ ] **(Claude)** Write the approved design system into the root README (colors, type, spacing,
+      components), as ClearPath does.
+
+## P0: Pages
+
+| Page | URL | Purpose |
+| --- | --- | --- |
+| Home | `/` | The promise ("Buy tires online without the upsell"), a start-here path, a shop-by-size block, the newest guides, a link to How we make money |
+| Start here | the cornerstone guide | The whole process on one page, linking to every guide |
+| Guides index | `/guides/` | All guides grouped by stage: Do I need tires? → Pick the right tire → Buy and install → Avoid upsells → Make them last |
+| Guide | `/guides/<slug>/` | Layout below |
+| How we make money | `/how-we-make-money` | The disclosure page (02) |
+| About | `/about` | 02 |
+| Links | `/links` | Landing page for social bios: 3–5 buttons to top guides plus shop by size. UTM-tagged, `noindex` |
+| Privacy, Terms | `/privacy`, `/terms` | 02 |
+| 404 | — | Popular guides and a way home |
+
+## P0: Guide layout (built from ClearPath's blog post layout)
+
+1. Title (H1), "Updated <date>", author, reading time.
+2. **Short answer** box: 2–3 sentences from the frontmatter `answer` (ClearPath's `QuickAnswer`
+   pattern). This is also the text AI tools are most likely to quote (09).
+3. Disclosure note (02), above the first affiliate link.
+4. Table of contents for long guides.
+5. The body: checklists, tables, and "What to say at the shop" boxes.
+6. A shop-by-size block (06) at the natural decision point mid-guide, and again at the end.
+7. Sources list (frontmatter `sources`), author box, related guides.
+8. Schema: `Article` with author and `dateModified`, plus `BreadcrumbList`. Use `FAQPage` only where a
+   guide has a real FAQ. Since 2023 Google shows FAQ rich results only for a few authoritative sites,
+   but the markup still helps machines read the page.
+
+## P0: Components
+
+- `QuickAnswer`: the Short answer box.
+- `DisclosureNote`: the commission disclosure (02).
+- `ShopBySize`: a photo or diagram of the door-jamb placard, "Find your size here", and a button to the
+  retailer's size search through `/go/`.
+- `SidewallDiagram`: an SVG of a labeled sidewall code (for example P225/65R17 102H), reused across
+  guides.
+- `Checklist`: tick-style lists ("Before you buy", "At the installer").
+- `CompareTable`: tables that stack on phones.
+- `CostBreakdown`: a static out-the-door cost table, always with a "made-up example" label.
+- `Callout`: "What to say at the shop".
+- `AuthorBox`, `Sources`, `RelatedGuides`.
+- `StickyShopBar`: a mobile-only "Shop by size" bar on guides. ClearPath lesson: the sticky header
+  already covers tablet and desktop, and a tablet bar there was removed.
+
+## P0: The `/go/` affiliate link redirect (Claude)
+
+- A Cloudflare Pages Function, `functions/go/[merchant].ts`. It takes `?to=<destination key>&p=<placement>`,
+  builds the retailer's deep link with the subID (07), and returns a 302 redirect.
+- Why: one place to change links when a program changes, consistent subIDs, and clean links in the copy.
+- Destinations are an allowlist from `src/data/merchants.ts`, so `/go/` can't be used as an open
+  redirect.
+- Every `/go/` link in the HTML carries `rel="sponsored noopener"`. Add `noindex` handling so `/go/` URLs
+  never show in search.
+- **Check the program terms allow redirects** (03). If they don't, build the affiliate links straight
+  into the HTML at build time instead.
+
+## P1: Site checks (Claude), modeled on ClearPath's `tests/e2e/`
+
+- Every page builds, with no broken internal links.
+- Every `/go/` link is allowlisted, has `rel="sponsored"`, and comes after a disclosure on its page.
+- Every guide has `answer`, `updated`, a `description`, a unique title, and at least one source.
+- `robots.txt` allows the bots listed in 09, and the sitemap lists every guide.
+- Performance budget: first load around 250 KB or less, and no layout shift from the sticky bar.
+- Screenshots at 390×844, 768×1024, 1280×800 and 1536×960. ClearPath's `tests/e2e/screenshots.py` is the
+  model.
+
+## P2
+
+- Out-the-door cost calculator: the reader types the shop's quote, the online price and an install fee,
+  and sees the difference. Plain arithmetic on numbers the reader enters, with no data feeds, so there
+  are few edge cases.
+- Static site search (Pagefind).
+- Email capture (one "Before you buy tires" checklist), only if videos show demand.
+
+## Decisions
