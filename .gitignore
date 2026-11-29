@@ -1,0 +1,23 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+
+# logs and env
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# test output
+tests/screenshots/
+
+# OS
+.DS_Store
+dist-preview/

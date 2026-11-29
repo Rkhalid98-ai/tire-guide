@@ -34,11 +34,11 @@ HTTPS, and the AI crawler settings are checked (see 09).
 - [x] **(you)** Create a private GitHub repo (for example `Rkhalid98-ai/<brand>`). Claude can do this
       with `gh` if you ask. Repo `Rkhalid98-ai/tire-guide` exists and is set as `origin` locally
       (2026-11-29); confirm it is private.
-- [ ] **(Claude)** Scaffold the latest stable Astro with TypeScript strict mode and content collections
+- [x] **(Claude)** Scaffold the latest stable Astro with TypeScript strict mode and content collections
       for guides. Add an `.nvmrc` with the current Node LTS. ClearPath ran on Node 20 after it reached
       end of life and had to pin old versions, so start current (Node 24 was the active LTS in late
-      2026; verify before scaffolding).
-- [ ] **(Claude)** Proposed layout:
+      2026; verify before scaffolding). Done 2026-11-29: Astro 7.4.13, TypeScript strict, an MDX guides collection. `.nvmrc` is 26: Node 26 is the active LTS as of November 2026.
+- [x] **(Claude)** Proposed layout:
 
   ```
   src/
@@ -52,8 +52,8 @@ HTTPS, and the AI crawler settings are checked (see 09).
   tests/              site checks and screenshots (04)
   ```
 
-- [ ] **(Claude)** `.gitignore` for Node, Astro and Wrangler output.
-- [ ] **(Claude)** Root README: what the site is, how to run it, and the design system once 04 approves
+- [x] **(Claude)** `.gitignore` for Node, Astro and Wrangler output.
+- [x] **(Claude)** Root README: what the site is, how to run it, and the design system once 04 approves
       one.
 
 ## P0: Cloudflare Pages
@@ -77,7 +77,7 @@ HTTPS, and the AI crawler settings are checked (see 09).
 ## P1
 
 - [ ] Share image (1200×630) and favicon from the approved design (04).
-- [ ] Security headers in `public/_headers` (content type, referrer policy, frame options).
+- [x] Security headers in `public/_headers` (content type, referrer policy, frame options).
 
 ## Decisions
 
@@ -86,3 +86,9 @@ HTTPS, and the AI crawler settings are checked (see 09).
 - 2026-11-29: Local repo connected to `https://github.com/Rkhalid98-ai/tire-guide.git` as `origin`.
   Nothing pushed yet; pushing `main` publishes the site once Cloudflare Pages is connected, so push only
   when the owner asks.
+- 2026-11-29: Site scaffolded on Astro 7.4.13 with MDX, the sitemap and self-hosted fonts.
+  - Astro 7 uses the new Sätteri Markdown processor by default. The site uses the unified processor from
+    `@astrojs/markdown-remark`, so the table-stacking rehype plugin runs.
+  - URLs end in a slash (`trailingSlash: 'always'`).
+  - Draft guides show in dev and in builds with `SHOW_DRAFTS=true`, and never in production builds.
+  - `src/lib/` was added to the proposed layout for shared logic.

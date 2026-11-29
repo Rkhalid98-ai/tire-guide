@@ -91,3 +91,8 @@ from `merchants.ts`), `sources` (label, url, accessed date), `published`, `updat
 ## Decisions
 
 - 2026-11-29: No make-and-model pages. Guides live at `/guides/` unless the owner prefers `/blog/`.
+- 2026-11-29: Guides are MDX, so they can use the shop panel, the "What to say at the shop" box, code cells
+  and checklists. Plain Markdown tables stack on phones automatically.
+  - The first guide, "How to read your tire size", is in as `draft: true`. It needs a manufacturer
+    load-index chart as the source for 1,874 lb and 130 mph, and the owner's read-through.
+  - The header's "Start here" link points to the homepage steps until the cornerstone guide exists.

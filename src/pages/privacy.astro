@@ -1,0 +1,65 @@
+---
+import { merchants } from '../data/merchants.ts';
+import { site } from '../data/site.ts';
+import { tracking } from '../data/tracking.ts';
+import Page from '../layouts/Page.astro';
+
+const partner = merchants.tirerack.name;
+---
+
+<Page
+  title="Privacy policy"
+  description={`What ${site.name} collects when you visit, the cookies involved, and your choices.`}
+  updated="November 29, 2026"
+  draftNote="Draft: pending attorney review (checklist 02)">
+  <p>
+    This policy covers {site.name} ({site.url.replace('https://', '')}). We don't have accounts or forms, and we don't
+    sell personal information.
+  </p>
+
+  <h2>What we collect</h2>
+  <ul>
+    {tracking.ga4Id && (<li>
+      <strong>Analytics.</strong> We use Google Analytics 4 to count visits, see which pages are read and which shop
+      buttons are clicked. It uses cookies and collects information such as your device type, browser, approximate
+      location and the pages you view. Google's use of this data is described in <a
+        href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a
+      >.
+    </li>)}
+    <li>
+      <strong>A source cookie.</strong> When you arrive, we set a first-party cookie named <code>ct_src</code> holding a
+      short code for where you came from, such as "seo" or "tt" for TikTok. It ends when you close your browser. We use
+      it to see which sources send readers who find the guides useful. It contains no personal information.
+    </li>
+    <li>
+      <strong>Server logs.</strong> Our host, Cloudflare, processes technical data such as IP addresses to deliver the
+      site and protect it from abuse.
+    </li>
+  </ul>
+
+  <h2>When you click a shop link</h2>
+  <p>
+    Shop links take you to {partner}. Once you're there, {partner} and its affiliate network may set their own cookies
+    to record that you came from this site. Their privacy policies apply to that.
+  </p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>You can block or delete cookies in your browser settings. The site still works without them.</li>
+    {tracking.ga4Id && (<li>
+      You can opt out of Google Analytics with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics
+        opt-out browser add-on</a
+      >.
+    </li>)}
+  </ul>
+
+  <h2>Children</h2>
+  <p>This site isn't directed at children under 13, and we don't knowingly collect information from them.</p>
+
+  <h2>Changes and contact</h2>
+  <p>
+    We'll update this page if anything changes, and change the date at the top. Questions: <span class="email"
+      >{site.contactEmail}</span
+    >.
+  </p>
+</Page>

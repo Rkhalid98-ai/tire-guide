@@ -1,0 +1,58 @@
+---
+// Phone-only shop bar (checklist 06). Hidden until the reader scrolls past the first in-page shop
+// button, so the disclosure above that button is always seen first (checklist 06 decision).
+// A throttled scroll check, not IntersectionObserver: a fast fling can skip past the button
+// without the observer ever firing.
+import ShopButton from './ShopButton.astro';
+
+interface Props {
+  to?: string;
+}
+const { to = 'size-search' } = Astro.props;
+---
+
+<div class="sticky-shop" data-sticky-shop>
+  <ShopButton placement="sticky" to={to} />
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky-shop]');
+  const first = document.querySelector<HTMLElement>('main a[data-cta]');
+  if (bar && first) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      bar.classList.toggle('is-visible', first.getBoundingClientRect().bottom < 0);
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>
+
+<style>
+  .sticky-shop { display: none; }
+  @media (max-width: 767px) {
+    .sticky-shop.is-visible {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 2px solid var(--ink);
+    }
+    .sticky-shop :global(.shop-cta) { flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; }
+    .sticky-shop :global(.btn) { width: auto; min-height: 48px; padding: 10px 18px; }
+  }
+</style>

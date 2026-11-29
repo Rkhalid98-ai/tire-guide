@@ -1,0 +1,58 @@
+---
+// Sources, author box and related guides at the end of every guide (checklist 04, items 7).
+import { site } from '../data/site.ts';
+import type { Guide } from '../lib/guides.ts';
+import { formatDate } from '../lib/guides.ts';
+
+interface Props {
+  sources: Guide['data']['sources'];
+  related: Guide[];
+}
+const { sources, related } = Astro.props;
+---
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ol>
+    {
+      sources.map((s) => (
+        <li>
+          {s.url ? <a href={s.url}>{s.label}</a> : s.label}, accessed {formatDate(s.accessed).replace(/ \d+,/, '')}
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<section class="author" aria-label="About the author">
+  <div class="author__pic" aria-hidden="true"></div>
+  <div>
+    <strong>{site.author.name}</strong>
+    <p>{site.author.bio} <a href="/about/">About this site</a></p>
+  </div>
+</section>
+
+{
+  related.length > 0 && (
+    <section aria-labelledby="related-title">
+      <h2 id="related-title">Related guides</h2>
+      <ul class="related">
+        {related.map((g) => (
+          <li>
+            <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .sources ol { padding-left: 1.3em; margin: 12px 0 0; }
+  .sources li { color: var(--slate); font-size: 1rem; margin: 6px 0; }
+  .author { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .author__pic { width: 64px; height: 64px; border-radius: 50%; background: var(--line); }
+  .author p { color: var(--slate); font-size: 1rem; }
+  .related { list-style: none; padding: 0; margin: 12px 0 0; }
+  .related li { border-top: 1px solid var(--line); padding: 12px 0; margin: 0; }
+</style>

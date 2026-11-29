@@ -1,0 +1,27 @@
+---
+// Line drawing: an open driver's door with the tire placard on the door frame.
+interface Props {
+  class?: string;
+}
+const { class: extra } = Astro.props;
+---
+
+<svg
+  class:list={['placard-art', extra]}
+  viewBox="0 0 280 200"
+  role="img"
+  aria-label="Drawing of an open driver's door. The tire placard is on the door frame, next to the latch.">
+  <path d="M30 18h52v166H30z" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+  <path d="M82 18l26 10v146l-26 10" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+  <rect x="68" y="98" width="8" height="20" rx="2" fill="currentColor"></rect>
+  <path d="M150 8h84v184h-84z" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+  <rect x="146" y="104" width="10" height="14" rx="2" fill="currentColor"></rect>
+  <rect x="166" y="54" width="54" height="66" rx="3" fill="#fff" stroke="currentColor" stroke-width="2"></rect>
+  <rect x="166" y="54" width="54" height="12" fill="currentColor"></rect>
+  <path d="M174 78h38M174 88h30M174 98h38M174 108h22" stroke="currentColor" stroke-width="2.5"></path>
+  <circle cx="193" cy="87" r="50" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 7"></circle>
+</svg>
+
+<style>
+  .placard-art { color: var(--ink); width: 100%; max-width: 240px; }
+</style>

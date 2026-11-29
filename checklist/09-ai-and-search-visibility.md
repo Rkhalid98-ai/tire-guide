@@ -29,7 +29,7 @@ where a clear guide is the best answer available.
 
 - [ ] **(Claude)** Check each company's current bot names in its own documentation at setup time, since
       they change.
-- [ ] **(Claude)** `robots.txt` allows these and links the sitemap.
+- [x] **(Claude)** `robots.txt` allows these and links the sitemap.
 - [ ] **(you + Claude)** Cloudflare: AI Crawl Control or "Block AI bots" doesn't block them, the managed
       robots.txt doesn't override ours, and Bot Fight Mode doesn't challenge verified bots (01).
 - [ ] **(you + Claude)** After launch, confirm in Cloudflare's crawler analytics or logs that these bots
@@ -97,3 +97,11 @@ where a clear guide is the best answer available.
 | --- | --- | --- | --- | --- | --- | --- |
 
 ## Decisions
+
+- 2026-11-29: `robots.txt` is generated from the site URL.
+  - It allows all crawlers except on `/go/`, with explicit groups for the search and user-fetch bots in the
+    table.
+  - Training bots are allowed by the wildcard group until the owner decides.
+  - The bot names come from this checklist and still need re-checking against each company's docs before
+    launch.
+  - `llms.txt` lists the published guides.

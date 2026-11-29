@@ -1,0 +1,41 @@
+---
+import { site } from '../data/site.ts';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/guides/', label: 'Guides' },
+  // TODO(05): point to the cornerstone guide ("How to buy tires online without overpaying") once it's published.
+  { href: '/#start-here', label: 'Start here' },
+  { href: '/how-we-make-money/', label: 'How we make money' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>{site.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <hr class="tread" aria-hidden="true" />
+</header>
+
+<style>
+  .site-header { background: var(--surface); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+  .mark { width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 7px var(--ink); }
+  ul { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin: 0; padding: 0; font-size: 1rem; }
+  nav a { display: inline-block; padding: 10px 0; color: var(--ink); font-weight: 600; text-decoration: none; }
+  nav a:hover, nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; }
+</style>

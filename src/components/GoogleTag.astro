@@ -1,0 +1,38 @@
+---
+// GA4, loaded only after the page finishes loading and only on the production hostnames
+// (checklist 07, same pattern as ClearPath). Also sends `affiliate_click` for every shop link.
+import { tracking } from '../data/tracking.ts';
+
+const id = tracking.ga4Id;
+const hosts = [...tracking.productionHosts];
+---
+
+{
+  id && (
+    <script is:inline define:vars={{ id, hosts }}>
+      if (hosts.indexOf(location.hostname) !== -1) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+        window.addEventListener('load', function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+          document.head.appendChild(s);
+        });
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+          if (!a) return;
+          window.gtag('event', 'affiliate_click', {
+            merchant: a.dataset.merchant,
+            guide: a.dataset.guide,
+            placement: a.dataset.cta,
+            destination: a.dataset.destination,
+            transport_type: 'beacon',
+          });
+        });
+      }
+    </script>
+  )
+}

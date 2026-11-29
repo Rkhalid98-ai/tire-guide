@@ -1,0 +1,42 @@
+---
+// A tick-able checklist ("Before you buy", "At the installer"). Ticks are for the reader's own use
+// and aren't saved.
+interface Item {
+  text: string;
+  link?: { href: string; label: string };
+}
+interface Props {
+  /** Short id prefix, unique on the page. */
+  id: string;
+  items: (string | Item)[];
+}
+const { id, items } = Astro.props;
+const list: Item[] = items.map((i) => (typeof i === 'string' ? { text: i } : i));
+---
+
+<ul class="checks">
+  {
+    list.map((item, n) => (
+      <li>
+        <input type="checkbox" id={`${id}-${n}`} />
+        <label for={`${id}-${n}`}>{item.text}</label>
+        {item.link && (
+          <a class="more" href={item.link.href}>
+            {item.link.label}
+          </a>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .checks { list-style: none; padding: 0 !important; }
+  li { display: grid; grid-template-columns: 28px 1fr; gap: 0 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+  label { cursor: pointer; }
+  .more { grid-column: 2; font-size: 1rem; }
+  input { appearance: none; width: 28px; height: 28px; margin: 0; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--surface); display: grid; place-items: center; cursor: pointer; }
+  input::after { content: ''; width: 14px; height: 8px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg) translate(1px, -2px); opacity: 0; }
+  input:checked { background: var(--ink); border-color: var(--ink); }
+  input:checked::after { opacity: 1; }
+</style>

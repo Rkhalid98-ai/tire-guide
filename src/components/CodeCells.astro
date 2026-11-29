@@ -1,0 +1,36 @@
+---
+// A tire code split into labeled cells, for example P | 225 | / | 65 | R | 17 | 102 | H.
+interface Props {
+  /** [glyph, label] pairs. Use an empty label for a separator such as "/". */
+  parts: [string, string][];
+  /** Accessible description of the whole code. */
+  label: string;
+}
+const { parts, label } = Astro.props;
+---
+
+<ul class="cells" aria-label={label}>
+  {
+    parts.map(([glyph, name]) =>
+      name ? (
+        <li>
+          <b>{glyph}</b>
+          <span>{name}</span>
+        </li>
+      ) : (
+        <li class="sep" aria-hidden="true">
+          <b>{glyph}</b>
+        </li>
+      ),
+    )
+  }
+</ul>
+
+<style>
+  .cells { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+  li { margin: 0; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--surface); min-width: 56px; display: grid; text-align: center; overflow: hidden; }
+  b { font-family: var(--mono); font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem); line-height: 1; padding: 12px 10px 8px; }
+  span { font-size: 0.78rem; line-height: 1.2; color: #fff; background: var(--ink); padding: 5px 6px; font-weight: 700; }
+  .sep { border: 0; background: transparent; min-width: 0; }
+  .sep b { padding: 12px 0 8px; }
+</style>

@@ -1,0 +1,30 @@
+---
+// Records where a visitor came from in a first-party session cookie (ct_src), so the /go/ redirect
+// can put it in the subID (checklist 07). Short codes only, no personal data, no third parties.
+---
+
+<script is:inline>
+  (function () {
+    try {
+      if (/(?:^|;\s*)ct_src=/.test(document.cookie)) return;
+      var q = new URLSearchParams(location.search);
+      var named = { tiktok: 'tt', instagram: 'ig', youtube: 'yt', reddit: 'rd', facebook: 'fb', google: 'gads', bing: 'bads' };
+      var utm = (q.get('utm_source') || '').toLowerCase();
+      var s = named[utm] || utm.replace(/[^a-z0-9]/g, '').slice(0, 8);
+      if (!s && q.get('gclid')) s = 'gads';
+      if (!s) {
+        var r = '';
+        try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        if (!r || r === location.hostname) s = 'direct';
+        else if (/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com|gemini\.google\.com)$/.test(r)) s = 'ai';
+        else if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave)\./.test(r)) s = 'seo';
+        else if (/(^|\.)reddit\./.test(r)) s = 'rd';
+        else if (/(^|\.)tiktok\./.test(r)) s = 'tt';
+        else if (/(^|\.)instagram\./.test(r)) s = 'ig';
+        else if (/(^|\.)(youtube\.|youtu\.be$)/.test(r)) s = 'yt';
+        else s = 'ref';
+      }
+      document.cookie = 'ct_src=' + s + '; path=/; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+    } catch (e) {}
+  })();
+</script>

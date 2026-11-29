@@ -1,0 +1,99 @@
+---
+// Guide layout (checklist 04): title and meta, Short answer, disclosure and first shop button,
+// contents, the guide body, an end shop panel, sources, author and related guides, plus the
+// phone shop bar. Schema: Article and BreadcrumbList.
+import type { MarkdownHeading } from 'astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import GuideFooter from '../components/GuideFooter.astro';
+import InstallNote from '../components/InstallNote.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import ShopButton from '../components/ShopButton.astro';
+import ShopPanel from '../components/ShopPanel.astro';
+import StickyShopBar from '../components/StickyShopBar.astro';
+import Toc from '../components/Toc.astro';
+import { site } from '../data/site.ts';
+import { stageName } from '../data/stages.ts';
+import { formatDate, type Guide } from '../lib/guides.ts';
+import Base from './Base.astro';
+
+interface Props {
+  guide: Guide;
+  headings: MarkdownHeading[];
+  minutes: number;
+  related: Guide[];
+}
+
+const { guide, headings, minutes, related } = Astro.props;
+const d = guide.data;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL('/', Astro.site).href;
+const guidesUrl = new URL('/guides/', Astro.site).href;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.published.toISOString(),
+    dateModified: d.updated.toISOString(),
+    author: { '@type': 'Person', name: site.author.name, url: new URL('/about/', Astro.site).href },
+    publisher: { '@type': 'Organization', name: site.name, url: home },
+    mainEntityOfPage: url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: guidesUrl },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+
+<Base title={d.title} description={d.description} schema={schema} ogType="article" sticky>
+  <div class="wrap">
+    <article class="guide">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: stageName(d.stage) }]} />
+      <header class="guide__head">
+        {d.draft && <p class="draft-flag">Draft: not published yet</p>}
+        <span class="tag">{stageName(d.stage)}</span>
+        <h1>{d.title}</h1>
+        <p class="meta">
+          <span>Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{formatDate(d.updated)}</time></span>
+          <span>By <a href="/about/">{site.author.name}</a></span>
+          <span>{minutes} minute read</span>
+        </p>
+      </header>
+
+      <QuickAnswer answer={d.answer} />
+      <div class="first-shop">
+        <DisclosureNote on="page" />
+        <ShopButton placement="answer" to={d.cta} />
+        <InstallNote />
+      </div>
+      <Toc headings={headings} />
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <ShopPanel placement="end" art to={d.cta} text={d.nextStep} />
+      <GuideFooter sources={d.sources} related={related} />
+    </article>
+  </div>
+  <StickyShopBar slot="after" to={d.cta} />
+</Base>
+
+<style>
+  .guide { max-width: var(--measure); margin: 0 auto; padding: 20px 0 64px; display: grid; gap: 24px; }
+  .guide > :global(*) { min-width: 0; }
+  .guide__head { display: grid; gap: 12px; padding-top: 4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--slate); font-size: 1rem; }
+  .meta span + span::before { content: ''; display: inline-block; width: 1px; height: 0.9em; background: var(--line); margin-right: 18px; vertical-align: -0.1em; }
+  .draft-flag { justify-self: start; background: #fff4d6; color: #5c4400; border: 1px solid #e8cf8a; border-radius: var(--radius-sm); padding: 4px 10px; font-size: 0.9rem; font-weight: 700; }
+  .first-shop { display: grid; gap: 12px; }
+</style>

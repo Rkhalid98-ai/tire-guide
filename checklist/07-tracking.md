@@ -9,10 +9,10 @@ network sales are matched to their source each week, and all of it is verified o
 
 - [ ] **(you)** Create a new GA4 property for this site (not ClearPath's) and send Claude the
       measurement ID.
-- [ ] **(Claude)** Same loader pattern as ClearPath: a `GoogleTag.astro` component with the IDs in
+- [x] **(Claude)** Same loader pattern as ClearPath: a `GoogleTag.astro` component with the IDs in
       `src/data/tracking.ts`, loading only after the page finishes loading and only on the production
-      domain, so previews and local runs record nothing.
-- [ ] **(Claude)** Events:
+      domain, so previews and local runs record nothing. Built 2026-11-29. It stays inactive until the GA4 ID and production hostnames are set.
+- [x] **(Claude)** Events: `affiliate_click` is wired up. `page_view` is automatic, and scroll depth comes from GA4 enhanced measurement, which is a setting in the GA4 property.
   - `page_view` (automatic)
   - scroll depth (GA4 enhanced measurement)
   - `affiliate_click` with `merchant`, `guide`, `placement` and `destination`
@@ -65,3 +65,11 @@ network sales are matched to their source each week, and all of it is verified o
       spend and profit, by source.
 
 ## Decisions
+
+- 2026-11-29: Built the subID scheme.
+  - The source is stored in a first-party session cookie, `ct_src`, on landing. Values: `tt`, `ig`, `yt` or
+    `rd` from `utm_source`; `gads` for a gclid or `utm_source=google`; `ai` for chatgpt.com, perplexity.ai,
+    claude.ai, Copilot or Gemini; `seo` for search engines; `direct`; or `ref`.
+  - The subID is `<source>-<guide slug>-<placement>`, sanitized to a-z, 0-9 and hyphens and capped at 64
+    characters. Check the cap against CJ's limit after approval.
+  - The Google Ads click key in KV (P1) waits until ads run.

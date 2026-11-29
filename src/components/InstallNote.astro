@@ -1,0 +1,23 @@
+---
+// The one-line answer to the biggest objection, next to every shop button (checklist 06).
+// Links the installation guide only once it's published.
+import { findGuide } from '../lib/guides.ts';
+
+const installGuide = await findGuide('how-installation-works');
+---
+
+<p class="install-note">
+  Who installs them? You can ship tires to an installer near you.
+  {
+    installGuide && (
+      <>
+        {' '}
+        <a href={`/guides/${installGuide.id}/`}>How installation works</a>
+      </>
+    )
+  }
+</p>
+
+<style>
+  .install-note { font-size: 1rem; color: var(--ink); }
+</style>

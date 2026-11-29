@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site.ts';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title={`About ${site.name}`}
+  description={`Who runs ${site.name}, why it exists, how the guides are researched, and how to get in touch.`}
+  draftNote="Draft: waiting on the owner's byline and story (checklist 02)">
+  <h2>Why this site exists</h2>
+  <p>
+    Buying tires shouldn't mean guessing at codes on a sidewall or saying yes to add-ons you don't understand. The
+    guides here explain each step in plain words: whether you need tires, how to read your size, what the price
+    should include, how installation works when you buy online, and which extras are worth paying for.
+  </p>
+
+  <h2>Who writes the guides</h2>
+  <p>
+    {site.author.name}. {site.author.bio}
+  </p>
+
+  <h2>How guides are researched</h2>
+  <p>
+    Every fact comes from a primary source, such as NHTSA, a tire manufacturer or state law, and each guide lists its
+    sources. We don't claim to have tested tires. More on this, and on how the site is paid for, in <a
+      href="/how-we-make-money/">How we make money</a
+    >.
+  </p>
+
+  <h2>Get in touch</h2>
+  <p>Email <span class="email">{site.contactEmail}</span>.</p>
+</Page>

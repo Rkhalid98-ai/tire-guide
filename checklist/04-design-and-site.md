@@ -134,3 +134,11 @@ approve a direction from screenshots before any page is built.
   - Shop panels without banner-like header strips.
   - One contextual in-prose shop link per guide.
   - Full-width shop buttons on phones.
+- 2026-11-29: Site built to the README design system.
+  - Pages: Home, Guides, guide pages, How we make money, About, Links, Privacy, Terms and 404.
+  - `/go/` links have the form `/go/tirerack?to=<destination>&g=<guide>&p=<placement>`. Unknown merchants or
+    destinations go to `/guides/`, so it is never an open redirect.
+  - Site checks are `tests/check-site.mjs` (after a build) and `tests/screenshots.mjs` (390, 768, 1280 and
+    1536px). The checker was tested by planting a missing rel, a link before the disclosure and a broken
+    link; it caught all three.
+  - First load is 47–65 KB per page, against the 250 KB budget.

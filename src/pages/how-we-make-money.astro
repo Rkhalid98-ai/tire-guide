@@ -1,0 +1,64 @@
+---
+import { merchants } from '../data/merchants.ts';
+import { site } from '../data/site.ts';
+import Page from '../layouts/Page.astro';
+
+const partner = merchants.tirerack.name;
+---
+
+<Page
+  title="How we make money"
+  description={`How ${site.name} is paid for, which retailer we link to, how guides are researched, and what we don't do.`}
+  updated="November 29, 2026"
+  draftNote="Draft: for the owner to review before launch">
+  <p>
+    {site.name} is free to read. The guides explain how to shop for tires without overpaying, then link to a retailer
+    where you can shop by your tire size.
+  </p>
+
+  <h2>Who we link to</h2>
+  <p>Our shop buttons go to {partner}. We link to one retailer per button so the next step stays simple.</p>
+
+  <h2>How the commission works</h2>
+  {
+    site.affiliateApproved ? (
+      <p>
+        When you click a shop button and buy, {partner} pays us a commission: a percentage of the sale. You pay the
+        same price you would pay going to {partner} directly. The commission never changes what a guide recommends.
+      </p>
+    ) : (
+      <p>
+        We plan to join {partner}'s affiliate program. Once it's approved, {partner} will pay us a commission when
+        you click a shop button and buy, and you'll pay the same price you would pay going to {partner} directly.
+        Until then, our shop links go straight to {partner} and we earn nothing from them.
+      </p>
+    )
+  }
+  <p>
+    Every page with a shop link says so before the first link, and every shop button is labeled. Shop links pass
+    through a short address on this site (<code>/go/</code>) that records which page and which button you used, so we
+    can see which guides are useful. It doesn't record who you are.
+  </p>
+
+  <h2>How guides are researched</h2>
+  <ul>
+    <li>
+      Facts come from primary sources: NHTSA, tire manufacturers, the Tire Industry Association, state law, or the
+      retailer's own published information. Each guide lists its sources at the end.
+    </li>
+    <li>We don't claim to have tested tires. If we ever test something ourselves, we'll say how and show the records.</li>
+    <li>Made-up examples are labeled as made up.</li>
+    <li>Guides are re-checked every six months, and each shows the date it was last updated.</li>
+  </ul>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>No paid placements. If that ever changes, the placement will be clearly labeled.</li>
+    <li>No fake reviews, ratings or testimonials.</li>
+    <li>No prices on the site, because tire prices change daily. The shop buttons show you today's price.</li>
+    <li>No naming or rating local tire shops. We explain what each add-on is so you can judge it yourself.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Email <span class="email">{site.contactEmail}</span>.</p>
+</Page>

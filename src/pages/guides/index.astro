@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { guidesByStage } from '../../lib/guides.ts';
+
+const groups = await guidesByStage();
+const total = groups.reduce((n, g) => n + g.guides.length, 0);
+---
+
+<Base
+  title="Tire buying guides"
+  description="Every guide, grouped by where you are: do you need tires, picking the right one, buying and installing, avoiding upsells, and making them last.">
+  <div class="wrap">
+    <div class="page">
+      <h1>Tire buying guides</h1>
+      <p class="lede">Grouped by where you are, from "do I need tires?" to making new ones last.</p>
+      {total === 0 && <p class="empty">The first guides are being written. Check back soon.</p>}
+      {
+        groups.map(({ stage, guides }, i) => (
+          <section aria-labelledby={`stage-${stage.id}`} class="stage">
+            <h2 id={`stage-${stage.id}`}>
+              <span class="n" aria-hidden="true">{i + 1}</span>
+              {stage.name}
+            </h2>
+            <p class="summary">{stage.summary}</p>
+            {guides.length > 0 ? (
+              <ul>
+                {guides.map((g) => (
+                  <li>
+                    <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+                    <p>{g.data.description}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="soon">Guides for this step are on the way.</p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { max-width: var(--measure); margin: 0 auto; padding: 40px 0 72px; display: grid; gap: 28px; }
+  .lede, .empty { color: var(--slate); }
+  .stage { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 24px; }
+  h2 { display: flex; align-items: center; gap: 14px; font-size: 1.5rem; }
+  .n { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 1.05rem; flex: none; }
+  .summary, .soon { color: var(--slate); }
+  ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+  li a { font-weight: 700; }
+  li p { color: var(--slate); font-size: 1rem; }
+</style>

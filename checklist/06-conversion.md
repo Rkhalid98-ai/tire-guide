@@ -14,17 +14,17 @@ least two improvements have been tested one at a time.
 
 ## P0: Built in at launch
 
-- [ ] **(Claude)** `ShopBySize` block: "Your size is on the driver's door jamb" (with a photo or
+- [x] **(Claude)** `ShopBySize` block: "Your size is on the driver's door jamb" (with a photo or
       diagram) → "Shop tires in your size". Three placements:
   - right after the Short answer, for readers who are already ready
   - mid-guide, at the natural decision point
   - at the end of the guide
-- [ ] **(Claude)** A mobile-only sticky "Shop by size" bar on guides.
-- [ ] **(Claude)** A `data-cta` label on every shop button (header, short-answer, mid, end, sticky,
+- [x] **(Claude)** A mobile-only sticky "Shop by size" bar on guides.
+- [x] **(Claude)** A `data-cta` label on every shop button (header, short-answer, mid, end, sticky,
       links page), sent to GA4 as `placement`. Same pattern as ClearPath.
-- [ ] **(Claude)** Answer the biggest objection next to every button: "Who installs them?" One line,
-      plus a link to the installation guide.
-- [ ] Honest button wording: "Shop tires in your size", "See installers near you". Never "Get the
+- [x] **(Claude)** Answer the biggest objection next to every button: "Who installs them?" One line,
+      plus a link to the installation guide. The installation guide link appears automatically once that guide is published.
+- [x] Honest button wording: "Shop tires in your size", "See installers near you". Never "Get the
       lowest price".
 
 ## P1: After two weeks of baseline data

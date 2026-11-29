@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site.ts';
+---
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>{site.name}</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/how-we-make-money/">How we make money</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </nav>
+    <p>
+      Tires are safety equipment. Always check your size and pressures against the placard on your driver's door
+      jamb and your owner's manual, and have a professional look at any tire with a bulge, cut or vibration.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 2px solid var(--ink); background: var(--surface); padding: 32px 0 48px; font-size: 1rem; }
+  .inner { display: grid; gap: 14px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; width: fit-content; }
+  .mark { width: 20px; height: 20px; border: 3px solid var(--ink); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 6px var(--ink); }
+  ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; }
+  a { color: var(--ink); }
+  p { color: var(--slate); font-size: 0.95rem; max-width: 52rem; }
+</style>

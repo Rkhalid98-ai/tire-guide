@@ -1,0 +1,18 @@
+---
+// The placard panel, the site's identity device (README principle 1).
+interface Props {
+  label: string;
+  note?: string;
+  /** Heading level for the label, for document outline. Use 'p' when it shouldn't be a heading. */
+  as?: 'h2' | 'h3' | 'p';
+  class?: string;
+}
+const { label, note, as: Tag = 'h2', class: extra } = Astro.props;
+---
+
+<section class:list={['placard', extra]}>
+  <Tag class="placard__head"><span>{label}</span>{note && <small>{note}</small>}</Tag>
+  <div class="placard__body">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { site } from '../data/site.ts';
+import GoogleTag from './GoogleTag.astro';
+import SourceTag from './SourceTag.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** JSON-LD objects for this page (Article, BreadcrumbList, WebSite...). */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, noindex = false, schema = [], ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = Astro.url.pathname === '/' ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="theme-color" content="#1d2b2f" />
+
+<Font cssVariable="--font-sans" preload />
+<Font cssVariable="--font-mono" />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta name="twitter:card" content="summary" />
+
+{schema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+
+<SourceTag />
+<GoogleTag />

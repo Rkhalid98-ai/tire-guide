@@ -1,0 +1,55 @@
+---
+// A shop-by-size panel (README: ShopPanel). Reads as part of the guide: an instruction heading,
+// an optional placard drawing, the shop button, and the "Who installs them?" answer (checklist 06).
+import DisclosureNote from './DisclosureNote.astro';
+import PlacardArt from './PlacardArt.astro';
+import ShopButton from './ShopButton.astro';
+import InstallNote from './InstallNote.astro';
+
+interface Props {
+  placement: string;
+  heading?: string;
+  text?: string;
+  /** Show the door-jamb drawing. */
+  art?: boolean;
+  /** Show the disclosure inside the panel (use when no disclosure appears earlier on the page). */
+  disclosure?: boolean;
+  /** Show the one-line answer to "Who installs them?". */
+  install?: boolean;
+  to?: string;
+  headingLevel?: 2 | 3;
+}
+
+const {
+  placement,
+  heading = "Your size is on the driver's door jamb",
+  text = 'Match the size, load index and speed rating on the placard, then compare tires and today’s prices.',
+  art = false,
+  disclosure = false,
+  install = true,
+  to = 'size-search',
+  headingLevel = 3,
+} = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+
+<section class:list={['shop-panel', 'panel', { 'panel--art': art }]} aria-label="Shop by size">
+  {art && <PlacardArt />}
+  <div class="panel__body">
+    <Heading class="panel__heading">{heading}</Heading>
+    <p class="panel__text">{text}</p>
+    {disclosure && <DisclosureNote />}
+    <ShopButton placement={placement} to={to} />
+    {install && <InstallNote />}
+  </div>
+</section>
+
+<style>
+  .panel { display: grid; gap: 20px; }
+  .panel__body { display: grid; gap: 12px; min-width: 0; }
+  .panel__heading { font-size: 1.35rem; }
+  .panel__text { color: var(--slate); }
+  @media (min-width: 820px) {
+    .panel--art { grid-template-columns: 240px 1fr; gap: 36px; align-items: center; }
+  }
+</style>

@@ -13,4 +13,5 @@
   with the rules above or the brief in checklist 04, the project rules win.
 - Never change files in the sibling `../clearpath` repo from this project. Reading it for patterns is
   fine.
+- Run `npm run verify` (type check, unit tests, production build, site checks) before any push.
 - Don't commit or push unless the owner asks. Pushing to `main` publishes the site.

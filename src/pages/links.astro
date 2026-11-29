@@ -1,0 +1,41 @@
+---
+// Landing page for social bios (checklist 04): a few top guides plus shop by size. noindex.
+// Bio links carry UTM tags (checklist 07), which SourceTag records for the subID.
+import ShopPanel from '../components/ShopPanel.astro';
+import { site } from '../data/site.ts';
+import Base from '../layouts/Base.astro';
+import { getGuides } from '../lib/guides.ts';
+
+const guides = (await getGuides()).slice(0, 5);
+---
+
+<Base title="Links" description={`Top guides from ${site.name}, and shop tires by your size.`} noindex>
+  <div class="wrap">
+    <div class="links">
+      <h1>{site.name}</h1>
+      <p class="lede">{site.tagline}</p>
+      <ul>
+        {
+          guides.map((g) => (
+            <li>
+              <a class="btn btn--outline" href={`/guides/${g.id}/`}>
+                {g.data.title}
+              </a>
+            </li>
+          ))
+        }
+        <li><a class="btn btn--outline" href="/guides/">All guides</a></li>
+      </ul>
+      <ShopPanel placement="links" disclosure art={false} heading="Know your size?" text="Your size is on the placard on the driver's door jamb." />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .links { max-width: 30rem; margin: 0 auto; padding: 40px 0 64px; display: grid; gap: 18px; text-align: center; }
+  h1 { font-size: 2rem; }
+  .lede { color: var(--slate); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul .btn { width: 100%; }
+  .links :global(.shop-panel) { text-align: left; }
+</style>

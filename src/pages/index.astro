@@ -1,0 +1,161 @@
+---
+import ExamplePlacard from '../components/ExamplePlacard.astro';
+import ShopPanel from '../components/ShopPanel.astro';
+import { site } from '../data/site.ts';
+import Base from '../layouts/Base.astro';
+import { findGuide, getGuides, guidesInStage } from '../lib/guides.ts';
+import { stages } from '../data/stages.ts';
+
+const guides = await getGuides();
+const newest = guides.slice(0, 3);
+const sizeGuide = await findGuide('how-to-read-your-tire-size');
+const home = new URL('/', Astro.site).href;
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: home, description: site.description },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: home },
+];
+---
+
+<Base title={site.tagline} description={site.description} schema={schema}>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1>{site.tagline}</h1>
+        <p class="lede">{site.description}</p>
+        <div class="actions">
+          <a class="btn btn--ink" href="/guides/">Read the guides</a>
+          <a class="btn btn--outline" href={sizeGuide ? `/guides/${sizeGuide.id}/` : '#shop'}>Find your tire size</a>
+        </div>
+      </div>
+      <ExamplePlacard />
+    </div>
+  </section>
+
+  <section class="band" id="start-here" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="start-title">Start here</h2>
+        <p>Five steps, in the order you'll face them.</p>
+      </div>
+      <ol class="steps">
+        {
+          stages.map((stage, i) => {
+            const inStage = guidesInStage(guides, stage.id);
+            return (
+              <li class="step">
+                <span class="step__n" aria-hidden="true">{i + 1}</span>
+                <h3>{stage.name}</h3>
+                <p>{stage.summary}</p>
+                {inStage.length > 0 && (
+                  <ul>
+                    {inStage.map((g) => (
+                      <li>
+                        <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="wrap">
+      <ShopPanel
+        placement="home"
+        art
+        disclosure
+        headingLevel={2}
+        text="Open the driver's door and look at the frame. The placard lists the size your car came with. Use that size, not just whatever is on the car now."
+      />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="new-title">Newest guides</h2></div>
+      {
+        newest.length > 0 ? (
+          <ul class="guide-list">
+            {newest.map((g) => (
+              <li>
+                <a href={`/guides/${g.id}/`}>
+                  <span class="tag">{stages.find((s) => s.id === g.data.stage)?.name}</span>
+                  <h3>{g.data.title}</h3>
+                  <p>{g.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">
+            The first guides are being written. Until then, the placard on your driver's door jamb has the most
+            important fact: your tire size.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="money-title">
+    <div class="wrap">
+      <div class="money">
+        <h2 id="money-title">How this site makes money</h2>
+        <p>
+          When you buy through a shop button here, the retailer may pay us a commission. You pay the same price.{' '}
+          <a href="/how-we-make-money/">Read how we make money</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 40px 0 48px; }
+  .hero__grid { display: grid; gap: 32px; align-items: center; }
+  .hero h1 { max-width: 14ch; }
+  .lede { font-size: 1.12em; color: var(--slate); max-width: 34rem; margin-top: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  @media (min-width: 960px) {
+    .hero { padding: 64px 0 72px; }
+    .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 56px; }
+  }
+
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 56px 0; scroll-margin-top: 0; }
+  .section { padding: 56px 0; }
+  .section--tight { padding-top: 0; }
+  .section-head { max-width: var(--measure); margin-bottom: 24px; display: grid; gap: 8px; }
+  .section-head p { color: var(--slate); }
+
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 4px 18px; padding-bottom: 28px; }
+  .step::before { content: ''; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: var(--line); }
+  .step:last-child::before { display: none; }
+  .step__n { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; grid-row: span 3; }
+  .step h3 { padding-top: 10px; grid-column: 2; }
+  .step > p { grid-column: 2; }
+  .step p { color: var(--slate); }
+  .step ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 1.02rem; }
+  @media (min-width: 900px) {
+    .step { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+    .step__n { grid-row: span 2; }
+    .step ul { grid-column: 3; grid-row: 1 / span 2; padding-top: 10px; margin: 0; }
+  }
+
+  .guide-list { list-style: none; margin: 0; padding: 0; }
+  .guide-list li { border-top: 1px solid var(--line); }
+  .guide-list li:last-child { border-bottom: 1px solid var(--line); }
+  .guide-list a { display: block; padding: 18px 0; text-decoration: none; color: var(--ink); }
+  .guide-list a:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
+  .guide-list h3 { margin: 6px 0 4px; }
+  .guide-list p { color: var(--slate); font-size: 1.02rem; max-width: var(--measure); }
+  .empty { color: var(--slate); max-width: var(--measure); }
+
+  .money { border-left: 4px solid var(--ink); padding: 4px 0 4px 18px; max-width: var(--measure); display: grid; gap: 6px; }
+  .money h2 { font-size: 1.25rem; }
+</style>

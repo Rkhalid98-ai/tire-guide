@@ -1,0 +1,37 @@
+---
+// Plain content pages: How we make money, About, Privacy, Terms.
+import Base from './Base.astro';
+
+import { site } from '../data/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  updated?: string;
+  /** The notice shown while this page is listed in site.draftPages. */
+  draftNote?: string;
+}
+const { title, description, updated } = Astro.props;
+// Draft status comes from site.draftPages, the same list that keeps these pages out of the sitemap.
+const draftNote = site.draftPages.includes(Astro.url.pathname) ? (Astro.props.draftNote ?? 'Draft') : undefined;
+---
+
+<Base title={title} description={description} noindex={Boolean(draftNote)}>
+  <div class="wrap">
+    <article class="page">
+      {draftNote && <p class="draft-flag">{draftNote}</p>}
+      <h1>{title}</h1>
+      {updated && <p class="updated">Last updated {updated}</p>}
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .page { max-width: var(--measure); margin: 0 auto; padding: 40px 0 72px; display: grid; gap: 16px; }
+  .updated { color: var(--slate); font-size: 1rem; }
+  .draft-flag { justify-self: start; background: #fff4d6; color: #5c4400; border: 1px solid #e8cf8a; border-radius: var(--radius-sm); padding: 4px 10px; font-size: 0.9rem; font-weight: 700; }
+  .prose { margin-top: 8px; }
+</style>

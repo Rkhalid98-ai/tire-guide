@@ -1,0 +1,43 @@
+---
+import { merchants } from '../data/merchants.ts';
+import { site } from '../data/site.ts';
+import Page from '../layouts/Page.astro';
+
+const partner = merchants.tirerack.name;
+---
+
+<Page
+  title="Terms of use"
+  description={`The terms for using ${site.name}: general information, not professional advice.`}
+  updated="November 29, 2026"
+  draftNote="Draft: pending attorney review (checklist 02)">
+  <h2>General information, not professional advice</h2>
+  <p>
+    The guides on {site.name} are general information about shopping for tires. They aren't professional advice for your
+    vehicle. Tires are safety equipment: always check your tire size, load index, speed rating and pressures against
+    the placard on your driver's door jamb and your owner's manual, and have a qualified professional inspect any tire
+    with a bulge, cut, puncture near the shoulder or sidewall, or a vibration.
+  </p>
+
+  <h2>Prices, products and warranties</h2>
+  <p>
+    We don't sell tires. Prices, availability, shipping, installation, returns and warranties are set by the retailer,
+    such as {partner}, and by the tire manufacturer. Check them before you buy.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    We link to other websites, including retailers. We're not responsible for their content or practices. See <a
+      href="/how-we-make-money/">How we make money</a
+    > for how shop links work.
+  </p>
+
+  <h2>Accuracy</h2>
+  <p>
+    We work to keep guides accurate and cite our sources, but information can change and mistakes can happen. If you
+    spot one, email <span class="email">{site.contactEmail}</span> and we'll fix it.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms. The date at the top shows the latest version.</p>
+</Page>

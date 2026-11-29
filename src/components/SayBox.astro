@@ -1,0 +1,19 @@
+---
+// "What to say at the shop" (checklist 05).
+interface Props {
+  title?: string;
+}
+const { title = 'What to say at the shop' } = Astro.props;
+---
+
+<aside class="say" aria-label={title}>
+  <strong>{title}</strong>
+  <div class="say__body"><slot /></div>
+</aside>
+
+<style>
+  .say { background: var(--tint); border-radius: var(--radius); padding: 18px 20px; border-left: 6px solid var(--ink); }
+  strong { display: block; margin-bottom: 6px; }
+  .say__body :global(p) { font-size: 1.08em; }
+  .say__body :global(p + p) { margin-top: 0.6em; }
+</style>

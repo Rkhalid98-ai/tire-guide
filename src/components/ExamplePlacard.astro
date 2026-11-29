@@ -1,0 +1,39 @@
+---
+// Homepage hero illustration: a made-up example of the door-jamb placard with the size highlighted.
+// Labeled as made up (checklist 02: made-up examples say they're made up).
+import Placard from './Placard.astro';
+---
+
+<figure class="example">
+  <Placard label="Tire and loading information" note="Made-up example" as="p">
+    <table>
+      <caption class="visually-hidden">Example tire placard</caption>
+      <thead>
+        <tr><th scope="col">Tire</th><th scope="col">Size</th><th scope="col">Cold pressure</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Front</th><td class="size hit">P225/65R17 102H</td><td>35 psi</td></tr>
+        <tr><th scope="row">Rear</th><td class="size">P225/65R17 102H</td><td>35 psi</td></tr>
+        <tr><th scope="row">Spare</th><td class="size">T155/90D17</td><td>60 psi</td></tr>
+      </tbody>
+    </table>
+    <figcaption>
+      <b>Your size</b> is the highlighted box. Every car has a placard like this on the driver's door jamb. The pressures
+      here are made up, so use the ones on yours.
+    </figcaption>
+  </Placard>
+</figure>
+
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--page); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .size { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+  .hit { outline: 3px solid var(--accent); outline-offset: -3px; background: var(--accent-tint); }
+  figcaption { margin-top: 14px; font-size: 0.95rem; line-height: 1.5; color: var(--slate); }
+  figcaption b { color: var(--accent); }
+  @media (max-width: 420px) {
+    table { font-size: 0.85rem; }
+    th, td { padding: 6px 7px; }
+  }
+</style>

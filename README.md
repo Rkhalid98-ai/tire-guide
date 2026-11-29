@@ -4,20 +4,89 @@ An affiliate site with honest guides on how to shop for tires online without ove
 upsold. Readers learn what they need, then shop by tire size at a partner retailer (Tire Rack first)
 through affiliate links.
 
-**Status (2026-11-29):** plan and design system done. The site isn't built yet, and the brand name and
-domain aren't chosen.
+**Status (2026-11-29):** the site is built and passes its checks, but isn't deployed. Before launch it
+still needs the brand name and domain, the Cloudflare Pages connection, the byline and About story,
+attorney review of Privacy and Terms, and the launch guides. The first guide is a draft. See "Before
+launch" below.
 
 ## Start here
 
 The full plan is in [checklist/README.md](checklist/README.md), with one file per workstream. It follows
 the same process used for ClearPathCars (`../clearpath`).
 
-## Stack (planned)
+## Stack
 
-- Astro (latest stable) as a static site, with Markdown guides in content collections
-- Cloudflare Pages, deployed from a private GitHub repo; pushes to `main` publish
-- One Cloudflare Pages Function at `/go/` for affiliate links with subIDs
+- Astro 7 as a static site, with guides as MDX files in a content collection (`src/content/guides/`)
+- Cloudflare Pages, deployed from this GitHub repo. Once it's connected, pushes to `main` publish.
+- One Cloudflare Pages Function, `functions/go/[merchant].ts`, for retailer links with subIDs
 - GA4, loaded only after the page finishes loading, on the production domain only
+- Self-hosted Atkinson Hyperlegible Next and Mono fonts, Latin only (52 KB)
+
+## How to run
+
+Needs Node 22.23.4 or newer; `.nvmrc` pins Node 26, the current LTS, for Cloudflare.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+The dev server (http://localhost:4321) shows draft guides. Production builds leave them out.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Production build into `dist/` (drafts left out) |
+| `SHOW_DRAFTS=true npm run build` | Build including drafts, for a preview deployment |
+| `npm test` | Unit tests for the `/go/` redirect, subIDs and helpers |
+| `npm run test:site` | Site checks on `dist/`: links, `/go/` rules, disclosure order, guide fields, sitemap, robots.txt, 250 KB budget |
+| `npm run screenshots -- http://localhost:4321` | Screenshots at 390, 768, 1280 and 1536px, plus overflow and shop-bar checks (needs Playwright) |
+| `npm run verify` | Type check, unit tests, production build and site checks: run before every push to `main` |
+
+**Cloudflare Pages settings:**
+
+- Build command: `npm run build`
+- Output folder: `dist`
+- `NODE_VERSION`: `26`
+- The `functions/` folder is picked up automatically.
+- Optionally set `SHOW_DRAFTS=true` on the preview environment only, so preview deployments include drafts.
+
+### Where things live
+
+| Path | What |
+| --- | --- |
+| `src/data/site.ts` | Name, domain, byline, contact email, `affiliateApproved`, and draft pages |
+| `src/data/merchants.ts` | Retailer destinations (the `/go/` allowlist) and affiliate link settings |
+| `src/data/tracking.ts` | GA4 ID and production hostnames |
+| `src/content/guides/*.mdx` | One file per guide. The file name is the URL. `draft: true` until the owner has read it |
+| `src/components/`, `src/layouts/` | The design system's components (see below) |
+| `functions/go/[merchant].ts` | The redirect. Logic is in `src/lib/affiliate.ts` |
+| `tests/` | Unit tests, site checks and the screenshot script |
+
+### Writing a guide
+
+1. Copy `src/content/guides/how-to-read-your-tire-size.mdx` and rename it to the guide's slug.
+2. Fill in every frontmatter field. The build fails if one is missing or malformed.
+3. Use these components in the text as needed:
+   - `<ShopPanel placement="mid" />` at the decision point
+   - one `<ShopLink>…</ShopLink>` in a sentence
+   - `<SayBox>`, `<CodeCells>` and `<Checklist>`
+   - plain Markdown tables, which stack on phones automatically
+4. Leave `draft: true` until the owner has read it (checklist 05). Then set it to `false`.
+
+### Before launch
+
+These are all owner decisions; each is marked `TODO(owner)` in the code:
+
+- **Domain:** set `site.url` in `src/data/site.ts`, plus the name, byline and contact email.
+- **Analytics:** add the GA4 ID and production hostnames in `src/data/tracking.ts`.
+- **Trust pages:** remove each page from `site.draftPages` once it's signed off (attorney review for Privacy and
+  Terms).
+- **Affiliate links:** after Tire Rack approval, fill in `merchants.tirerack.affiliate` (the CJ link template and
+  subID limit) and the real deep links, then set `affiliateApproved: true`. The disclosure and button labels
+  switch automatically.
 
 ## Design system
 

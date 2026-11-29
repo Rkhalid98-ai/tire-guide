@@ -1,0 +1,18 @@
+---
+// The Short answer (checklist 04). Plain text in the HTML, first in the guide: it's also the text
+// search engines and AI assistants are most likely to quote (checklist 09).
+import Placard from './Placard.astro';
+
+interface Props {
+  answer: string;
+}
+const { answer } = Astro.props;
+---
+
+<Placard label="Short answer" class="quick-answer">
+  <p>{answer}</p>
+</Placard>
+
+<style>
+  .quick-answer p { font-size: 1.12em; line-height: 1.55; }
+</style>

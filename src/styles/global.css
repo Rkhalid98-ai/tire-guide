@@ -1,0 +1,159 @@
+/* Design system: B "Placard", refined. Source of truth: the "Design system" section of README.md.
+   Reasons behind each rule: design/research.md. */
+
+:root {
+  --page: #f6f7f5;
+  --surface: #ffffff;
+  --ink: #1d2b2f;
+  --ink-hover: #2c3e43;
+  --ink-edge: #0e1719;
+  --slate: #4a5a5f;
+  --line: #cdd5d4;
+  --tint: #edf1f1;
+  --link: #22507a;
+  --link-strong: #183a59;
+  /* Green means "shop": shop buttons and the highlighted size on a placard drawing only. */
+  --accent: #1f6b47;
+  --accent-strong: #15502f;
+  --accent-tint: #e6f0ea;
+  --focus: #22507a;
+
+  --font: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+
+  --gutter: 16px;
+  --wrap: 1120px;
+  --measure: 44rem;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --sticky-h: 0px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+  scroll-padding-bottom: calc(var(--sticky-h) + 16px);
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem; /* 18px on phones (R1) */
+  line-height: 1.65; /* R3 */
+}
+@media (min-width: 768px) {
+  body { font-size: 1.25rem; } /* 20px on desktop (R1) */
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; font-weight: 750; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+code, kbd { font-family: var(--mono); font-size: 0.95em; }
+
+/* C6: ordinary links are link blue; green is reserved for shop buttons */
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--link-strong); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 8px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Rib tread rule: under the header only */
+.tread {
+  display: block; height: 10px; border: 0; margin: 0; opacity: 0.85;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cg fill='%231D2B2F'%3E%3Crect x='0' y='0' width='11' height='2.4'/%3E%3Crect x='0' y='3.8' width='5' height='2.4'/%3E%3Crect x='6' y='3.8' width='5' height='2.4'/%3E%3Crect x='0' y='7.6' width='11' height='2.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-size: 12px 10px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px;
+  font: 700 1.05rem/1.2 var(--font); border-radius: var(--radius-sm); text-decoration: none;
+  border: 2px solid transparent; cursor: pointer; transition: background-color 160ms ease;
+}
+.btn:hover { text-decoration: none; }
+.btn--shop { background: var(--accent); color: #fff; box-shadow: 0 3px 0 var(--accent-strong); }
+.btn--shop:hover { background: var(--accent-strong); color: #fff; }
+.btn--ink { background: var(--ink); color: #fff; box-shadow: 0 3px 0 var(--ink-edge); }
+.btn--ink:hover { background: var(--ink-hover); color: #fff; }
+.btn--outline { border-color: var(--ink); color: var(--ink); background: var(--surface); }
+.btn--outline:hover { background: var(--ink); color: #fff; }
+.btn--shop:active, .btn--ink:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink-edge); }
+
+/* Shop button row: button plus its label (ShopButton.astro) */
+.shop-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.shop-cta__label { font-size: 0.9rem; color: var(--slate); }
+@media (max-width: 560px) {
+  /* C7: full-width, thumb-friendly shop buttons on phones */
+  .shop-cta { flex-direction: column; align-items: stretch; gap: 6px; }
+  .shop-cta .btn { width: 100%; min-height: 52px; }
+  .shop-cta__label { text-align: center; }
+}
+
+.disclosure { font-size: 0.95rem; line-height: 1.5; color: var(--slate); padding: 10px 12px; background: var(--page); border-radius: var(--radius-sm); }
+.disclosure--on-page { background: var(--surface); border: 1px solid var(--line); }
+
+/* Placard: the identity device (Short answer, example placard) */
+.placard { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.placard__head {
+  margin: 0; background: var(--ink); color: #fff; padding: 8px 16px;
+  font: 800 0.8rem/1.3 var(--font); letter-spacing: 0.09em; text-transform: uppercase;
+  display: flex; justify-content: space-between; gap: 2px 12px; align-items: center; flex-wrap: wrap;
+}
+.placard__head small { font-weight: 600; letter-spacing: 0.02em; text-transform: none; font-size: 0.8rem; opacity: 0.85; }
+.placard__body { padding: 20px; }
+@media (min-width: 768px) { .placard__body { padding: 24px 28px; } }
+
+/* C3: shop panels read as part of the guide, not as a banner */
+.shop-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+@media (min-width: 768px) { .shop-panel { padding: 28px 32px; } }
+
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--slate); font-weight: 600; }
+.tag::before { content: ''; width: 10px; height: 10px; background: var(--slate); border-radius: 2px; }
+
+/* ---------- Guide prose (Markdown and MDX output) ---------- */
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { margin-top: 2em; }
+.prose h3 { margin-top: 1.6em; }
+.prose ul, .prose ol { padding-left: 1.25em; margin-bottom: 0; }
+.prose li + li { margin-top: 0.4em; }
+.prose strong { font-weight: 750; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+
+/* Tables: ink header row; under 640px each row becomes a labeled block (rehype-stack-tables) */
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; background: var(--surface); border: 2px solid var(--ink); }
+.prose caption { text-align: left; font-weight: 700; padding-bottom: 10px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.prose thead th { background: var(--ink); color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.prose tbody th { font-weight: 700; }
+@media (max-width: 640px) {
+  .prose table.stack { border: 0; background: transparent; }
+  .prose table.stack caption { display: block; }
+  .prose table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .prose table.stack, .prose table.stack tbody, .prose table.stack tr, .prose table.stack th, .prose table.stack td { display: block; width: 100%; }
+  .prose table.stack tr { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .prose table.stack tbody th { background: var(--ink); color: #fff; padding: 8px 14px; border: 0; }
+  .prose table.stack td { border: 0; padding: 8px 14px; }
+  .prose table.stack td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.05em; }
+}
+
+/* Reserve room for the phone shop bar so it never shifts layout */
+@media (max-width: 767px) {
+  :root:has(body.has-sticky) { --sticky-h: 76px; }
+  .has-sticky { padding-bottom: var(--sticky-h); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  .btn--shop:active, .btn--ink:active { transform: none; }
+}

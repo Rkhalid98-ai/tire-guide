@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Checklist from '../../components/Checklist.astro';
+import CodeCells from '../../components/CodeCells.astro';
+import SayBox from '../../components/SayBox.astro';
+import ShopLink from '../../components/ShopLink.astro';
+import ShopPanel from '../../components/ShopPanel.astro';
+import GuideLayout from '../../layouts/Guide.astro';
+import { readingMinutes } from '../../lib/guide-key.ts';
+import { getGuides, type Guide } from '../../lib/guides.ts';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((guide) => {
+    // Related: same stage first, then the newest others.
+    const others = guides.filter((g) => g.id !== guide.id);
+    const related = [
+      ...others.filter((g) => g.data.stage === guide.data.stage),
+      ...others.filter((g) => g.data.stage !== guide.data.stage),
+    ].slice(0, 3);
+    return { params: { slug: guide.id }, props: { guide, related } };
+  });
+}
+
+interface Props {
+  guide: Guide;
+  related: Guide[];
+}
+
+const { guide, related } = Astro.props;
+const { Content, headings } = await render(guide);
+const minutes = readingMinutes(guide.body ?? '');
+---
+
+<GuideLayout guide={guide} headings={headings} minutes={minutes} related={related}>
+  <Content components={{ ShopPanel, ShopLink, SayBox, CodeCells, Checklist }} />
+</GuideLayout>

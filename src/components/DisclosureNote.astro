@@ -1,0 +1,14 @@
+---
+// The commission disclosure, shown before the first shop link on every page that has one (checklist 02).
+import { disclosureText } from '../data/site.ts';
+
+interface Props {
+  /** "panel" sits inside a white shop panel; "page" sits on the page background. */
+  on?: 'panel' | 'page';
+}
+const { on = 'panel' } = Astro.props;
+---
+
+<p class:list={['disclosure', { 'disclosure--on-page': on === 'page' }]} data-disclosure>
+  {disclosureText()} <a href="/how-we-make-money/">How we make money</a>
+</p>

@@ -1,0 +1,38 @@
+---
+// A shop button and its label (README: ShopButton). Every one goes through /go/, carries a
+// placement for the subID and GA4, has rel="sponsored noopener", and is labeled.
+import { merchants, type MerchantKey } from '../data/merchants.ts';
+import { shopLinkLabel } from '../data/site.ts';
+import { guideKey } from '../lib/guide-key.ts';
+
+interface Props {
+  /** Placement label for GA4 and the subID, for example "answer", "mid", "end", "sticky", "home". */
+  placement: string;
+  merchant?: MerchantKey;
+  /** Destination key from merchants.ts. */
+  to?: string;
+  label?: string;
+  /** Override the guide key (defaults to the current guide's slug, or the page name). */
+  guide?: string;
+  class?: string;
+}
+
+const { placement, merchant = 'tirerack', to = 'size-search', label = 'Shop tires in your size', class: extra } = Astro.props;
+const guide = Astro.props.guide ?? guideKey(Astro.url.pathname);
+const params = new URLSearchParams({ to, g: guide, p: placement });
+const href = `/go/${merchant}?${params.toString()}`;
+const merchantName = merchants[merchant].name;
+---
+
+<div class:list={['shop-cta', extra]}>
+  <a
+    class="btn btn--shop"
+    href={href}
+    rel="sponsored noopener"
+    data-cta={placement}
+    data-merchant={merchant}
+    data-guide={guide}
+    data-destination={to}>{label}</a
+  >
+  <span class="shop-cta__label">{shopLinkLabel(merchantName)}</span>
+</div>

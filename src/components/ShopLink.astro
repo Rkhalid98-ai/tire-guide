@@ -1,0 +1,21 @@
+---
+// The one in-prose shop link per guide (README: Contextual link; research C4). Same /go/ routing,
+// rel and tracking as ShopButton, followed by its label in brackets.
+import { merchants, type MerchantKey } from '../data/merchants.ts';
+import { site } from '../data/site.ts';
+import { guideKey } from '../lib/guide-key.ts';
+
+interface Props {
+  placement?: string;
+  merchant?: MerchantKey;
+  to?: string;
+}
+const { placement = 'inline', merchant = 'tirerack', to = 'size-search' } = Astro.props;
+const guide = guideKey(Astro.url.pathname);
+const href = `/go/${merchant}?${new URLSearchParams({ to, g: guide, p: placement }).toString()}`;
+const note = site.affiliateApproved ? 'affiliate link' : `goes to ${merchants[merchant].name}`;
+---
+
+<a href={href} rel="sponsored noopener" data-cta={placement} data-merchant={merchant} data-guide={guide} data-destination={to}
+  ><slot /></a
+> ({note})

@@ -92,3 +92,7 @@ Either one needs its own plan.
   because of its 7-day window.
 - 2026-11-29: Ads must land on our own pages, never bid on retailer names, and list retailer names as
   negative keywords (08).
+- 2026-11-29: `src/data/merchants.ts` holds Tire Rack with `affiliate: null`, so `/go/` sends readers
+  straight to tirerack.com, untracked. tirerack.com couldn't be reached from the build environment, so
+  every destination points to the homepage, which has the size search. After approval, fill in the CJ
+  link template (`{url}` and `{subid}`), the subID length limit and the real deep links.
