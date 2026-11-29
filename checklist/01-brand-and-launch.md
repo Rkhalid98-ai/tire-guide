@@ -31,8 +31,9 @@ HTTPS, and the AI crawler settings are checked (see 09).
 - [x] **(Claude)** Local repo created at `c:\Users\saimk\code\tire-guide` on 2026-11-29, branch `main`,
       with the git identity copied from the clearpath repo's local config. The folder name is a
       placeholder; rename it once the brand is chosen.
-- [ ] **(you)** Create a private GitHub repo (for example `Rkhalid98-ai/<brand>`). Claude can do this
-      with `gh` if you ask.
+- [x] **(you)** Create a private GitHub repo (for example `Rkhalid98-ai/<brand>`). Claude can do this
+      with `gh` if you ask. Repo `Rkhalid98-ai/tire-guide` exists and is set as `origin` locally
+      (2026-11-29); confirm it is private.
 - [ ] **(Claude)** Scaffold the latest stable Astro with TypeScript strict mode and content collections
       for guides. Add an `.nvmrc` with the current Node LTS. ClearPath ran on Node 20 after it reached
       end of life and had to pin old versions, so start current (Node 24 was the active LTS in late
@@ -82,3 +83,6 @@ HTTPS, and the AI crawler settings are checked (see 09).
 
 - 2026-11-29: The repo lives next to clearpath at `c:\Users\saimk\code\tire-guide`. No commits yet. The
   owner asked that nothing in the clearpath repo be changed for this project.
+- 2026-11-29: Local repo connected to `https://github.com/Rkhalid98-ai/tire-guide.git` as `origin`.
+  Nothing pushed yet; pushing `main` publishes the site once Cloudflare Pages is connected, so push only
+  when the owner asks.
