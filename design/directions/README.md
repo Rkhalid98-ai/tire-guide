@@ -1,5 +1,8 @@
 # Design directions (checklist 04)
 
+**Chosen 2026-11-29:** `recommended/`, which is B Placard refined for reading comfort and conversion.
+The reasons are in `../research.md`, and the system is in the root README. A, B and C stay here for reference.
+
 These are static mockups for choosing a design direction. They aren't site code. Once a direction is
 approved, its system goes into the root README and gets rebuilt as Astro components.
 

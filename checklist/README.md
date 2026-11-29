@@ -5,7 +5,7 @@ decided, and what comes next. Each numbered file is one workstream with its own 
 chat session can open one file and work through it. It follows the same process used to build
 ClearPathCars (`../clearpath/checklist/`), with the lessons from that build written in.
 
-Last updated: 2026-11-29 (plan created; nothing built yet)
+Last updated: 2026-11-29 (design direction chosen and design system written; site not built yet)
 
 ## How to use this in a new session
 

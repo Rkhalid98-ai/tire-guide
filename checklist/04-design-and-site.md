@@ -22,9 +22,11 @@ approve a direction from screenshots before any page is built.
   - **Not:** neon, racing stripes, garage grunge, or a cluttered tire-shop look.
 - Reading comfort: body text 17–18px or larger, lines of about 65–75 characters, high contrast. Tables
   stack into labeled blocks on phones (ClearPath pattern).
-- [ ] **(you)** Pick a direction.
-- [ ] **(Claude)** Write the approved design system into the root README (colors, type, spacing,
-      components), as ClearPath does.
+- [x] **(you)** Pick a direction. On 2026-11-29 the owner asked Claude to choose from research, optimizing
+      for comfortable reading and clicks through to the retailer: B Placard, refined. See
+      `design/research.md`.
+- [x] **(Claude)** Write the approved design system into the root README (colors, type, spacing,
+      components), as ClearPath does. Done 2026-11-29.
 
 ## P0: Pages
 
@@ -118,3 +120,17 @@ approve a direction from screenshots before any page is built.
   - Every pair of text and background colors passes WCAG AA (lowest 5.7:1).
   - Font downloads (Latin) as mocked up: A 87 KB, B 87 KB, C 272 KB. C would need its italics dropped and
     subsetting to fit the 250 KB first-load budget.
+- **2026-11-29:** Direction chosen: **B Placard, refined** (`design/directions/recommended/`). The owner
+  delegated the choice and asked to optimize for comfortable reading and clicks to Tire Rack. Reasons, from
+  `design/research.md`:
+  - Typeface style barely affects reading speed; size, spacing, contrast and a familiar layout do.
+  - Simple, prototypical layouts win first impressions and trust.
+  - Atkinson Hyperlegible keeps tire codes unambiguous.
+  - The placard device is the conversion step itself (find your size, then shop by size).
+
+  Refinements over B:
+  - 20px body text on desktop, line height 1.65.
+  - Green reserved for shop buttons; links in blue.
+  - Shop panels without banner-like header strips.
+  - One contextual in-prose shop link per guide.
+  - Full-width shop buttons on phones.
