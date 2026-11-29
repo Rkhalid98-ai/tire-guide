@@ -10,8 +10,10 @@ checks pass.
 ClearPath's first look (bold highway signs) was rejected as dated, and the site was rebuilt. This time,
 approve a direction from screenshots before any page is built.
 
-- [ ] **(Claude)** Use the ui-ux-pro-max and frontend-design skills to make 2–3 directions, each shown as
-      the homepage and one guide page at phone and desktop width.
+- [x] **(Claude)** Use the ui-ux-pro-max and frontend-design skills to make 2–3 directions, each shown as
+      the homepage and one guide page at phone and desktop width. Done 2026-11-29: three directions in
+      `design/directions/` (A Sidewall, B Placard, C Margin notes), with full-page screenshots and a
+      review page shared with the owner.
 - The brief:
   - Editorial and readable, like a well-made magazine guide.
   - Calm neutral backgrounds with one confident accent color.
@@ -111,3 +113,8 @@ approve a direction from screenshots before any page is built.
     guides.
 
   Where a skill conflicts with the honesty rules (02) or this brief, the project rules win.
+- **2026-11-29:** Three design directions were built as static mockups in `design/directions/`, with the
+  same sample content in each. Waiting on the owner's pick.
+  - Every pair of text and background colors passes WCAG AA (lowest 5.7:1).
+  - Font downloads (Latin) as mocked up: A 87 KB, B 87 KB, C 272 KB. C would need its italics dropped and
+    subsetting to fit the 250 KB first-load budget.

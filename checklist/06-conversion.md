@@ -44,3 +44,8 @@ least two improvements have been tested one at a time.
 - Seasonal notes (for example winter tire timing), only with sourced claims.
 
 ## Decisions
+
+- 2026-11-29: The mobile sticky "Shop by size" bar stays hidden until the reader scrolls past the first
+  in-page shop button. Otherwise it shows on the first screen, before the reader reaches the disclosure
+  (02). It uses a throttled scroll check rather than an IntersectionObserver, because a fast scroll can
+  skip past the button without the observer firing. Found while building the design mockups.
