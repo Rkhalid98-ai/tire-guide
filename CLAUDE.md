@@ -9,6 +9,8 @@
 - The guide writing rules are in `checklist/05-guides-and-content.md`.
 - Every affiliate link goes through `/go/`, carries a subID, has `rel="sponsored noopener"`, and comes
   after a disclosure on the page.
+- Design skills live in `.claude/skills/` (see the README there). Where a skill's suggestion conflicts
+  with the rules above or the brief in checklist 04, the project rules win.
 - Never change files in the sibling `../clearpath` repo from this project. Reading it for patterns is
   fine.
 - Don't commit or push unless the owner asks. Pushing to `main` publishes the site.

@@ -99,3 +99,15 @@ approve a direction from screenshots before any page is built.
 - Email capture (one "Before you buy tires" checklist), only if videos show demand.
 
 ## Decisions
+
+- **2026-11-29:** Design skills are checked into the repo at `.claude/skills/`, so every session (cloud
+  or local) has them with no install step: `ui-ux-pro-max` (design data), `frontend-design`
+  (direction), and `web-design-guidelines` (review). Sources, pinned commits and licences are in
+  `.claude/skills/README.md`. Skipped:
+  - **Impeccable:** it overlaps with frontend-design, downloads a prebuilt program on first run, and
+    can add a hook that runs after every UI edit.
+  - **Taste:** its built-in hook runs Node at the end of every turn, and its house rules (no image
+    captions, one section per screen, entrance animation on every page) suit landing pages, not long
+    guides.
+
+  Where a skill conflicts with the honesty rules (02) or this brief, the project rules win.
